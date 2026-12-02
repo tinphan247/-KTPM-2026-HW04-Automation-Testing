@@ -25,7 +25,7 @@
 
 1. **HW04 PDF** — `2026.HW04.Automation Testing_En.pdf` (8 trang): nguồn chính của mọi yêu cầu.
 2. **HW02 submission** — `C:\HCMUS\hk7\Testing\HW2\23120372_HW02_AI_DomainTesting`: nguồn xác nhận 3 feature đã chọn, số test case đã thiết kế, môi trường chạy và tài khoản test.
-3. **GitHub repo HW04** — public, default branch `main`, hiện chưa có nội dung (kiểm tra ngày 02/12/2026).
+3. **GitHub repo HW04** — public, default branch `main`, đã có spec; chưa có Playwright project (kiểm tra ngày 02/12/2026).
 4. **Thông tin bạn cung cấp** — Student ID, họ tên, đường dẫn HW02, framework, browser set, AI tool, repo, deadline.
 
 ### 0.2 Quy ước
@@ -1019,7 +1019,7 @@ Phải có:
 3. **AI tool**: Gemini (bạn xác nhận) — dùng tên này trong AI Audit.
 4. **Nhóm**: HW02 ghi đã xác nhận không trùng feature; cần xác nhận lại và ghi tên/FR vào report.
 5. **Tài khoản test**: dùng tài khoản đã xác minh ở HW02; nếu DB reset thì tạo lại và ghi vào setup guide.
-6. **Repo HW04** hiện trống — cần khởi tạo Playwright project và commit đầu tiên.
+6. **Repo HW04** đã có spec — cần khởi tạo Playwright project và commit tiếp theo.
 7. **Số test case HW02** (37/48/52) là số đã thiết kế, không phải cam kết automate toàn bộ trong HW04; chỉ cần ≥12 UI-automatable/feature.
 
 ---
