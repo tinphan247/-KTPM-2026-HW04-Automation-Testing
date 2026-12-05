@@ -1,0 +1,134 @@
+[
+  {
+    "tc_id": "FR09-UI-01",
+    "type": "positive",
+    "description": "Apply valid fixed coupon BIGBUY above min order",
+    "code": "BIGBUY",
+    "order_total": 600000,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "50,000",
+    "expected_final_text": "550,000"
+  },
+  {
+    "tc_id": "FR09-UI-02",
+    "type": "positive",
+    "description": "Apply valid fixed coupon VIP100 above min order",
+    "code": "VIP100",
+    "order_total": 450000,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "100,000",
+    "expected_final_text": "350,000"
+  },
+  {
+    "tc_id": "FR09-UI-03",
+    "type": "edge",
+    "description": "Lowercase coupon code normalized to uppercase",
+    "code": "bigbuy",
+    "order_total": 600000,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "50,000",
+    "expected_final_text": "550,000"
+  },
+  {
+    "tc_id": "FR09-UI-04",
+    "type": "edge",
+    "description": "Coupon code with leading and trailing spaces",
+    "code": "  VIP100  ",
+    "order_total": 500000,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "100,000",
+    "expected_final_text": "400,000"
+  },
+  {
+    "tc_id": "FR09-UI-05",
+    "type": "negative",
+    "description": "Non-existent coupon code shows 404 error",
+    "code": "NOEXIST99",
+    "order_total": 600000,
+    "expected_outcome": "error",
+    "expected_message": "Mã giảm giá không tồn tại",
+    "expected_discount_text": "",
+    "expected_final_text": ""
+  },
+  {
+    "tc_id": "FR09-UI-06",
+    "type": "negative",
+    "description": "Expired coupon EXPIRED is rejected",
+    "code": "EXPIRED",
+    "order_total": 500000,
+    "expected_outcome": "error",
+    "expected_message": "hết hạn",
+    "expected_discount_text": "",
+    "expected_final_text": ""
+  },
+  {
+    "tc_id": "FR09-UI-07",
+    "type": "edge",
+    "description": "Order total below min_order_amount returns validation error",
+    "code": "BIGBUY",
+    "order_total": 400000,
+    "expected_outcome": "error",
+    "expected_message": "tối thiểu",
+    "expected_discount_text": "",
+    "expected_final_text": ""
+  },
+  {
+    "tc_id": "FR09-UI-08",
+    "type": "edge",
+    "description": "Order total exactly equal to min_order_amount (500000) is accepted",
+    "code": "BIGBUY",
+    "order_total": 500000,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "50,000",
+    "expected_final_text": "450,000"
+  },
+  {
+    "tc_id": "FR09-UI-09",
+    "type": "edge",
+    "description": "Order total 1 VND above min_order_amount (500001) is accepted",
+    "code": "BIGBUY",
+    "order_total": 500001,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "50,000",
+    "expected_final_text": "450,001"
+  },
+  {
+    "tc_id": "FR09-UI-10",
+    "type": "positive",
+    "description": "Percent coupon SAVE10 calculates 10% discount correctly",
+    "code": "SAVE10",
+    "order_total": 1000000,
+    "expected_outcome": "success",
+    "expected_message": "Áp dụng thành công",
+    "expected_discount_text": "100,000",
+    "expected_final_text": "900,000"
+  },
+  {
+    "tc_id": "FR09-UI-11",
+    "type": "negative",
+    "description": "Empty coupon code disables Apply button",
+    "code": "",
+    "order_total": 600000,
+    "expected_outcome": "disabled",
+    "expected_message": "",
+    "expected_discount_text": "",
+    "expected_final_text": ""
+  },
+  {
+    "tc_id": "FR09-UI-12",
+    "type": "edge",
+    "description": "Whitespace-only coupon code disables Apply button",
+    "code": "   ",
+    "order_total": 600000,
+    "expected_outcome": "disabled",
+    "expected_message": "",
+    "expected_discount_text": "",
+    "expected_final_text": ""
+  }
+]
