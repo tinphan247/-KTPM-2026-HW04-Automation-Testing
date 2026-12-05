@@ -1,0 +1,122 @@
+[
+  {
+    "tc_id": "FR16-UI-01",
+    "type": "positive",
+    "description": "Import valid single-row product CSV",
+    "fixture": "valid-single.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 1/1 sản phẩm được thêm",
+    "expected_product_name": "Chuột Logitech G Pro"
+  },
+  {
+    "tc_id": "FR16-UI-02",
+    "type": "positive",
+    "description": "Import valid multi-row product CSV (3 rows)",
+    "fixture": "valid-multi.csv",
+    "expected_preview_rows": 3,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 3/3 sản phẩm được thêm",
+    "expected_product_name": "Dell XPS 13"
+  },
+  {
+    "tc_id": "FR16-UI-03",
+    "type": "positive",
+    "description": "Import CSV with Vietnamese UTF-8 diacritics",
+    "fixture": "valid-utf8.csv",
+    "expected_preview_rows": 2,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 2/2 sản phẩm được thêm",
+    "expected_product_name": "Đế tản nhiệt nhôm"
+  },
+  {
+    "tc_id": "FR16-UI-04",
+    "type": "edge",
+    "description": "Import CSV with alternative Vietnamese column headers",
+    "fixture": "valid-alt-headers.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 1/1 sản phẩm được thêm",
+    "expected_product_name": "Balo Laptop Chống Sốc"
+  },
+  {
+    "tc_id": "FR16-UI-05",
+    "type": "edge",
+    "description": "Import CSV with zero price (boundary 0 VND)",
+    "fixture": "edge-zero-price.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 1/1 sản phẩm được thêm",
+    "expected_product_name": "Miếng lót chuột tặng kèm"
+  },
+  {
+    "tc_id": "FR16-UI-06",
+    "type": "edge",
+    "description": "Import CSV with empty optional description and imageUrl",
+    "fixture": "edge-optional-empty.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 1/1 sản phẩm được thêm",
+    "expected_product_name": "Sạc dự phòng 10000mAh"
+  },
+  {
+    "tc_id": "FR16-UI-07",
+    "type": "negative",
+    "description": "Empty CSV file keeps Import button disabled",
+    "fixture": "empty.csv",
+    "expected_preview_rows": 0,
+    "expected_outcome": "disabled",
+    "expected_message": "",
+    "expected_product_name": ""
+  },
+  {
+    "tc_id": "FR16-UI-08",
+    "type": "negative",
+    "description": "Header-only CSV file keeps Import button disabled",
+    "fixture": "header-only.csv",
+    "expected_preview_rows": 0,
+    "expected_outcome": "disabled",
+    "expected_message": "",
+    "expected_product_name": ""
+  },
+  {
+    "tc_id": "FR16-UI-09",
+    "type": "negative",
+    "description": "CSV row missing required product name reports row error",
+    "fixture": "missing-name.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "partial_or_error",
+    "expected_message": "Thiếu tên sản phẩm",
+    "expected_product_name": ""
+  },
+  {
+    "tc_id": "FR16-UI-10",
+    "type": "edge",
+    "description": "Mixed valid and invalid rows imports valid row and reports error",
+    "fixture": "mixed-valid-invalid.csv",
+    "expected_preview_rows": 2,
+    "expected_outcome": "partial_or_error",
+    "expected_message": "Import hoàn tất: 1/2 sản phẩm được thêm",
+    "expected_product_name": "Loa Bluetooth JBL"
+  },
+  {
+    "tc_id": "FR16-UI-11",
+    "type": "edge",
+    "description": "RFC 4180 quoted comma in product name preserves full name",
+    "fixture": "quoted-comma.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "imported",
+    "expected_message": "Import hoàn tất: 1/1 sản phẩm được thêm",
+    "expected_product_name": "Laptop Gaming, 16GB RAM"
+  },
+  {
+    "tc_id": "FR16-UI-12",
+    "type": "negative",
+    "description": "Negative price in CSV should be rejected with error",
+    "fixture": "negative-price.csv",
+    "expected_preview_rows": 1,
+    "expected_outcome": "rejected",
+    "expected_message": "Import hoàn tất: 0/1",
+    "expected_product_name": ""
+  }
+]
