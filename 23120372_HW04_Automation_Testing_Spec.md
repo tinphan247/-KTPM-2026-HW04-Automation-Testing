@@ -15,7 +15,7 @@
 | Repo | https://github.com/tinphan247/-KTPM-2026-HW04-Automation-Testing |
 | Features | **FR-02 (Pool A) · FR-09 (Pool B) · FR-16 (Pool C)** |
 | Agent Skill | **Có** |
-| Trạng thái spec | Draft 1.0 — chưa thực thi, chưa tạo file khác |
+| Trạng thái spec | **v1.1 — đã rà soát & bổ sung theo PDF** |
 
 ---
 
@@ -347,6 +347,9 @@ Run by: 23120372
 ```
 
 - Timestamp phải **sinh ra lúc chạy**, không hardcode.
+- **Cơ chế kỹ thuật (Playwright HTML reporter):**
+  - Dùng `PLAYWRIGHT_HTML_OUTPUT_DIR` (hoặc `outputFolder` động theo biến môi trường `FEATURE` + `BROWSER`) để xuất **9 thư mục riêng** mà không bị ghi đè.
+  - Cấu hình `metadata` trong `playwright.config.ts` (`runBy: 'Run by: 23120372'`, `timestamp: new Date().toISOString()`) và/hoặc inject banner hiển thị trực quan `Run by: 23120372 | <ISO-timestamp>` vào đầu trang HTML report nếu Playwright HTML reporter mặc định ẩn `metadata`, đảm bảo **mở `index.html` lên là thấy ngay bằng mắt**.
 - Mở report kiểm tra bằng mắt trước khi nộp.
 
 **Gate:** 9 report; mỗi report có branding + ISO timestamp; report được lưu trong repo và trong zip.
@@ -596,7 +599,8 @@ Khai báo đầy đủ:
 - [ ] AI Audit Report nằm trong **appendix** của main report.
 - [ ] Nộp **Markdown + PDF**.
 - [ ] Khớp với script/repo thực tế.
-- [ ] Dùng **AI Templates** nếu được cung cấp.
+- [ ] Dùng **AI Templates** của môn học nếu có (tham chiếu `C:\HCMUS\hk7\Testing\HW01\TEMPLATES\AI-02_Audit_Report.md` và `AI-03_Disclosure_Form.md`).
+- [ ] Ghi đúng nguyên văn câu khai báo PDF §9: `"I use AI tools for the following tasks,"`.
 
 ### 9.5 Khuyến khích tự động hóa audit
 
@@ -647,9 +651,9 @@ Khai báo đầy đủ:
 | 9 | `test(FR-16): add initial CSV import UI cases` | `.spec.ts` |
 | 10 | `test(FR-16): make import cases data-driven` | `.spec.ts` |
 | 11 | `test(FR-16): fix file upload and cleanup` | `.spec.ts` |
-| 12 | `test: add multi-browser report branding` | `.spec.ts`/config liên quan test |
+| 12 | `test: add multi-browser assertions and report checks` | `.spec.ts` (chắc chắn chạm file test-script) |
 
-> Mục tiêu **≥12 commit chạm test-script files** để chắc chắn vượt mức 8.
+> Mục tiêu **≥12 commit chạm trực tiếp các file `*.spec.ts`** để chắc chắn vượt mức tối thiểu 8 của PDF §12 (không tính commit chỉ sửa config, README hoặc docs).
 
 ### 11.2 Xuất log
 
@@ -715,8 +719,8 @@ Phải có:
 
 - Số feature: **3**
 - Số browser runs: **9**
-- Demo video link.
-- Repo link.
+- **Assessment Table chính thức [PDF §15]:** Bắt buộc dùng đúng 5 dòng chuẩn trong `README.md` (`Task 1 - Feature A/B/C: 25`, `Task 2 — Demo video: 15`, `Agent Skills: 10`, `Total: 100`).
+- **Lưu ý `.gitignore` & file đề PDF:** Không đưa `reports/` vào `.gitignore` để repo public chứa đủ HTML reports theo PDF §14; không commit lẫn file đề gốc `2026.HW04.Automation Testing_En.pdf` vào gói nộp nếu không cần thiết.
 
 ### 13.3 Tên file nộp [PDF §14]
 
