@@ -1,0 +1,25 @@
+{
+  "name": "hw4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tinphan247/-KTPM-2026-HW04-Automation-Testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tinphan247/-KTPM-2026-HW04-Automation-Testing/issues"
+  },
+  "homepage": "https://github.com/tinphan247/-KTPM-2026-HW04-Automation-Testing#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "csv-parse": "^7.0.3"
+  }
+}
