@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
 import { test, expect } from '@playwright/test';
+import { resetUserLockout } from './helpers/sut-helper';
 
 interface LoginTestCase {
   tc_id: string;
@@ -21,19 +22,41 @@ const testCases: LoginTestCase[] = parse(fs.readFileSync(csvPath, 'utf-8'), {
   trim: false,
 });
 
-test.describe('FR-02: Login and Account Lockout (Data-Driven)', () => {
+test.describe('FR-02: Login and Account Lockout', () => {
+  test.beforeEach(() => {
+    resetUserLockout('test@eshop.com');
+    resetUserLockout('admin@eshop.com');
+  });
+
   for (const tc of testCases) {
     test(`${tc.tc_id} [${tc.type}]: ${tc.description}`, async ({ page }) => {
       await page.goto('/login');
-      await page.locator('input').nth(0).fill(tc.email);
-      await page.locator('input').nth(1).fill(tc.password);
-      await page.locator('button[type="submit"]').click();
+
+      const emailInput = page.locator('form div').filter({ hasText: 'Username' }).locator('input');
+      const passwordInput = page.locator('form div').filter({ hasText: 'Mật khẩu' }).locator('input');
+      const submitBtn = page.getByRole('button', { name: 'Sign In' });
+
+      await expect(emailInput).toBeVisible();
+      await expect(submitBtn).toBeEnabled();
+
+      await emailInput.fill(tc.email);
+      await passwordInput.fill(tc.password);
+      await submitBtn.click();
 
       if (tc.expected_outcome === 'success') {
         await expect(page).toHaveURL(`http://localhost:5173${tc.expected_url}`);
+        const token = await page.evaluate(() => localStorage.getItem('token'));
+        expect(token).toBeTruthy();
       } else if (tc.expected_outcome === 'error') {
-        await expect(page.locator('.bg-red-100')).toContainText(tc.expected_text);
+        const errorBox = page.getByText(tc.expected_text);
+        await expect(errorBox).toBeVisible();
+        await expect(errorBox).toContainText(tc.expected_text);
+        await expect(page).toHaveURL(/\/login/);
+        const token = await page.evaluate(() => localStorage.getItem('token'));
+        expect(token).toBeNull();
       } else {
+        await expect(emailInput).toHaveAttribute('required', '');
+        await expect(passwordInput).toHaveAttribute('required', '');
         await expect(page).toHaveURL(/\/login/);
       }
     });
