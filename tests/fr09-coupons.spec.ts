@@ -71,4 +71,51 @@ test.describe('FR-09: Discount Coupons', () => {
       }
     });
   }
+
+  test('FR09-UI-13 [edge]: Changing order total resets applied coupon result', async ({ page }) => {
+    await page.goto('/checkout');
+    const totalInput = page.locator('input[type="number"]');
+    const couponInput = page.getByPlaceholder('Nhập mã giảm giá...');
+    const applyBtn = page.getByRole('button', { name: 'Áp dụng' });
+
+    await totalInput.fill('600000');
+    await couponInput.fill('BIGBUY');
+    await applyBtn.click();
+    await expect(page.getByText('Áp dụng thành công')).toBeVisible();
+
+    await totalInput.fill('700000');
+    await expect(page.getByText('Áp dụng thành công')).toBeHidden();
+    await expect(page.getByText(/Tổng thanh toán:/)).toContainText(/700[.,]000/);
+  });
+
+  test('FR09-UI-14 [edge]: Coupon usage limit blocks second use by same logged-in user', async ({ page }) => {
+    // 1. Login as test@eshop.com
+    await page.goto('/login');
+    await page.locator('form div').filter({ hasText: 'Username' }).locator('input').fill('test@eshop.com');
+    await page.locator('form div').filter({ hasText: 'Mật khẩu' }).locator('input').fill('Test1234!');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL('http://localhost:5173/');
+
+    // 2. Add a product and go to checkout
+    await page.getByRole('button', { name: /Thêm vào giỏ/i }).first().click();
+    await page.getByRole('link', { name: /Giỏ hàng/i }).click();
+    await page.getByRole('button', { name: /Thanh toán/i }).click();
+    await expect(page).toHaveURL(/\/checkout/);
+
+    // 3. Apply BIGBUY and checkout
+    await page.getByPlaceholder('Nhập mã giảm giá...').fill('BIGBUY');
+    await page.getByRole('button', { name: 'Áp dụng' }).click();
+    await expect(page.getByText('Áp dụng thành công')).toBeVisible();
+    await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
+    await expect(page.getByText('Thanh toán thành công!')).toBeVisible();
+
+    // 4. Return to checkout and try BIGBUY again -> blocked by max_uses_per_user=1
+    await page.getByRole('button', { name: 'Quay lại trang chủ' }).click();
+    await page.getByRole('link', { name: /Giỏ hàng/i }).click();
+    await page.goto('/checkout');
+    await page.locator('input[type="number"]').fill('600000');
+    await page.getByPlaceholder('Nhập mã giảm giá...').fill('BIGBUY');
+    await page.getByRole('button', { name: 'Áp dụng' }).click();
+    await expect(page.getByText(/đã đạt giới hạn/i)).toBeVisible();
+  });
 });
