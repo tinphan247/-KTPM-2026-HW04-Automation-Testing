@@ -1,0 +1,13 @@
+tc_id,type,description,email,password,expected_outcome,expected_url,expected_text
+FR02-UI-01,positive,Valid standard user login,test@eshop.com,Test1234!,success,/,
+FR02-UI-02,positive,Valid admin user login,admin@eshop.com,Admin123!,success,/,
+FR02-UI-03,negative,Valid email with wrong password,test@eshop.com,WrongPass123!,error,/login,Đăng nhập thất bại
+FR02-UI-04,negative,Non-existent email address,notfound@eshop.com,Test1234!,error,/login,Đăng nhập thất bại
+FR02-UI-05,negative,Empty email with valid password,,Test1234!,validation,/login,
+FR02-UI-06,negative,Valid email with empty password,test@eshop.com,,validation,/login,
+FR02-UI-07,negative,Both email and password empty,,,validation,/login,
+FR02-UI-08,edge,Email with leading and trailing spaces, test@eshop.com ,Test1234!,error,/login,Đăng nhập thất bại
+FR02-UI-09,edge,Uppercase email address,TEST@ESHOP.COM,Test1234!,error,/login,Đăng nhập thất bại
+FR02-UI-10,edge,SQL injection attempt in email,' OR '1'='1,anything,error,/login,Đăng nhập thất bại
+FR02-UI-11,edge,Password case sensitivity mismatch,test@eshop.com,test1234!,error,/login,Đăng nhập thất bại
+FR02-UI-12,edge,Very long password input,test@eshop.com,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,error,/login,Đăng nhập thất bại
