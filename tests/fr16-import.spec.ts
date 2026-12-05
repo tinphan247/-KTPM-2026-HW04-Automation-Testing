@@ -63,4 +63,25 @@ test.describe('FR-16: Product Import from CSV', () => {
       }
     });
   }
+
+  test('FR16-UI-13 [positive]: Sample CSV template download link has valid data URI and filename', async ({ page }) => {
+    await loginAsAdmin(page);
+    const templateLink = page.getByRole('link', { name: /Tải file mẫu/i });
+    await expect(templateLink).toBeVisible();
+    await expect(templateLink).toHaveAttribute('download', 'template_import.csv');
+    await expect(templateLink).toHaveAttribute('href', /data:text\/csv/);
+  });
+
+  test('FR16-UI-14 [positive]: Product list row count increases accurately after multi-row import', async ({ page }) => {
+    await loginAsAdmin(page);
+    const productRows = page.locator('table').last().locator('tbody tr');
+    const initialCount = await productRows.count();
+
+    const fixturePath = path.resolve(__dirname, '../fixtures/csv/valid-multi.csv');
+    await page.locator('input[type="file"]').setInputFiles(fixturePath);
+    await page.getByRole('button', { name: /Import 3 sản phẩm/ }).click();
+
+    await expect(page.getByText('Import hoàn tất: 3/3 sản phẩm được thêm')).toBeVisible();
+    await expect(productRows).toHaveCount(initialCount + 3);
+  });
 });
