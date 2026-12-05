@@ -1,17 +1,30 @@
-import { execSync } from 'child_process';
+import { spawnSync } from 'child_process';
 import path from 'path';
 
 const BACKEND_DIR = path.resolve('C:/HCMUS/hk7/Testing/HW2/eshop-sut/backend');
+
+function runNodeScript(script: string): void {
+  const res = spawnSync('node', ['-e', script], {
+    cwd: BACKEND_DIR,
+    stdio: 'pipe',
+  });
+  if (res.status !== 0) {
+    throw new Error(res.stderr?.toString() || 'Failed to run DB helper script');
+  }
+}
 
 /**
  * Resets the EShop SQLite database to its clean seeded state
  * so lockout counters, coupon usage, and imported products do not leak across runs.
  */
 export function resetDatabase(): void {
-  execSync('node database.js', {
+  const res = spawnSync('node', ['database.js'], {
     cwd: BACKEND_DIR,
     stdio: 'pipe',
   });
+  if (res.status !== 0) {
+    throw new Error(res.stderr?.toString() || 'Failed to reset database');
+  }
 }
 
 /**
@@ -26,10 +39,7 @@ export function resetUserLockout(email: string): void {
       db.close();
     });
   `;
-  execSync(`node -e ${JSON.stringify(script)}`, {
-    cwd: BACKEND_DIR,
-    stdio: 'pipe',
-  });
+  runNodeScript(script);
 }
 
 /**
@@ -44,8 +54,20 @@ export function resetImportedProducts(): void {
       db.close();
     });
   `;
-  execSync(`node -e ${JSON.stringify(script)}`, {
-    cwd: BACKEND_DIR,
-    stdio: 'pipe',
-  });
+  runNodeScript(script);
+}
+
+/**
+ * Clears coupon_usage records so coupon usage-limit tests remain repeatable.
+ */
+export function resetCouponUsage(): void {
+  const script = `
+    const sqlite3 = require('sqlite3').verbose();
+    const db = new sqlite3.Database('database.sqlite');
+    db.run('DELETE FROM coupon_usage', (err) => {
+      if (err) { console.error(err); process.exit(1); }
+      db.close();
+    });
+  `;
+  runNodeScript(script);
 }
