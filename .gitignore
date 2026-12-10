@@ -1,5 +1,6 @@
 node_modules/
 test-results/
+playwright-report/
 playwright/.cache/
 *.zip
 2026.HW04.Automation Testing_En.pdf

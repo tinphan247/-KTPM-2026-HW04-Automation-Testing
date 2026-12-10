@@ -20,6 +20,7 @@
   "homepage": "https://github.com/tinphan247/-KTPM-2026-HW04-Automation-Testing#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "csv-parse": "^7.0.3"
+    "csv-parse": "^7.0.3",
+    "marked": "^18.4.0"
   }
 }
