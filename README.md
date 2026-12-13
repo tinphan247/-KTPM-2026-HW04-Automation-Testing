@@ -2,8 +2,8 @@
 
 **Student:** Phan Trung Tín (`23120372`)  
 **Repository:** https://github.com/tinphan247/-KTPM-2026-HW04-Automation-Testing  
-**Demo Video (Task 2):** `<INSERT_YOUTUBE_DEMO_LINK_HERE>`  
-**Agent Skill Video:** `<INSERT_SKILL_VIDEO_LINK_HERE>`  
+**Demo Video (Task 2):** https://youtu.be/dLPhDDvil6s  
+**Agent Skill Video:** Not included — the reusable skill itself is submitted in `skills/playwright-data-driven-multibrowser/`  
 
 ---
 
@@ -14,9 +14,9 @@
 | 1 | Task 1 - Feature A (`FR-02`: Login & account lockout) | 25 | 25 |
 | 1 | Task 1 - Feature B (`FR-09`: Discount coupons) | 25 | 25 |
 | 1 | Task 1 - Feature C (`FR-16`: Product import from CSV) | 25 | 25 |
-| 2 | Task 2 — Demo video | 15 | 0 *(pending user recording)* |
-| 3 | Agent Skills | 10 | 5 *(skill ready; +5 after skill video)* |
-| | **Total** | **100** | **80** *(update to 100 after adding video links)* |
+| 2 | Task 2 — Demo video | 15 | **15** |
+| 3 | Agent Skills | 10 | **5** *(skill submitted; no separate skill video)* |
+| | **Total** | **100** | **95** |
 
 ---
 

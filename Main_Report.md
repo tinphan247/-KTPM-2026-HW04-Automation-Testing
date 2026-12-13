@@ -109,8 +109,8 @@ Full details and reproduction steps are in [Bug_Reports.md](Bug_Reports.md) and 
 ## 8. Agent Skill & Demo Videos
 
 - **Agent Skill:** [skills/playwright-data-driven-multibrowser/SKILL.md](skills/playwright-data-driven-multibrowser/SKILL.md) (with `README.md` and 3 reusable templates).
-- **Task 2 Demo Video (Unlisted YouTube, ≥5 min, Vietnamese):** `<INSERT_YOUTUBE_DEMO_LINK_HERE>`
-- **Agent Skill Demo Video (Unlisted YouTube):** `<INSERT_SKILL_VIDEO_LINK_HERE>`
+- **Task 2 Demo Video (Unlisted YouTube, ≥5 min, Vietnamese):** https://youtu.be/dLPhDDvil6s
+- **Agent Skill Demo Video (Unlisted YouTube):** Not included — the reusable skill itself is submitted in `skills/playwright-data-driven-multibrowser/`.
 
 ---
 
